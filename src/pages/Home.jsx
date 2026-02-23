@@ -7,7 +7,10 @@ import { Reader } from "../components/Reader";
 import { FeedbackForm } from "../components/FeedbackForm";
 
 export const Home = () => {
-  const { visiblePosts, view } = usePosts();
+  const { visiblePosts, view,loading } = usePosts();
+  if(loading){
+    return <h2>Loading...</h2>
+  }
   return (
     <div className="home">
     <div className="container">
@@ -15,7 +18,7 @@ export const Home = () => {
         <div className="sidebar">
         <Reader/>
         <ViewToggle />
-        {/* <FeedbackForm/> */}
+        <FeedbackForm/>
         </div>
         <div className={view === "grid" ? "list" : "grid"}>
           {visiblePosts.map((post) => (

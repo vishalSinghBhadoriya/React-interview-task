@@ -17,7 +17,7 @@ export const Pagination = () => {
 }
         {
             pages.map((c)=>(
-                <button onClick={()=>setCurrentPage(c)}>{c}</button>
+                <button className="page-btn" onClick={()=>setCurrentPage(c)}>{c}</button>
             ))
         }
           {

@@ -1,6 +1,7 @@
 import { useState } from "react";
 
 export const FeedbackForm = () => {
+  const[formVisible,setFormVisible]=useState(false)
   const [form, setForm] = useState({
     firstName: "",
     lastName: "",
@@ -40,6 +41,10 @@ export const FeedbackForm = () => {
   };
 
   return (
+    <div className="form">
+    <button className="form-btn" onClick={()=>setFormVisible((prev)=>!prev)}>We’re Listening!</button>
+    {
+      (formVisible)&&(
     <form className="feedback-form" onSubmit={handleSubmit}>
       <h2>Thank you so much for taking the time!</h2>
       <p>Please provide the below details!</p>
@@ -106,5 +111,7 @@ export const FeedbackForm = () => {
         Submit Feedback
       </button>
     </form>
+)}
+    </div> 
   );
 };

@@ -13,23 +13,27 @@ export const PostProvider = ({children}) => {
         (currentPage-1)* postPerPage,
         currentPage* postPerPage
     )
-    useEffect(()=>{
-axios.get("https://jsonplaceholder.typicode.com/posts")
+
+useEffect(()=>{
+const timer=setTimeout(() => {
+    axios.get("https://jsonplaceholder.typicode.com/posts")
 .then(res=>{
     setAllPost(res.data);
     setLoading(false);
-})
+});
+}, 5000);
+return ()=>clearTimeout(timer)
+},[])
 
-    },[])
     const toggleView=()=>{
         setView(prev=>(prev=="grid"?"list":"grid"));
     }
-    const removePost=(id)=>{
-        setAllPost(allPost.filter((data)=>data.id!=id));
-    }
+  const removePost=(id)=>{
+    setAllPost(allPost.filter((prev)=>prev.id!=id))
+  }
   return (
     <PostContext.Provider
-    value={{allPost,currentPage,setCurrentPage, postPerPage,totalPage,visiblePosts,removePost,toggleView,view}}>
+    value={{allPost,currentPage,setCurrentPage, postPerPage,totalPage,visiblePosts,removePost,toggleView,view,loading}}>
 {children}
     </PostContext.Provider>
   )
